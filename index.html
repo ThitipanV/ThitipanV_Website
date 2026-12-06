@@ -219,152 +219,74 @@
       margin-bottom: 4px;
     }
 
-    /* ABOUT */
-    .about { background: #fff; }
+   /* ── ABOUT ── */
+.about { background: #fff; }
 
-    .about-grid {
-      display: grid;
-      /* แบ่งเป็น 3 ส่วน: รูปเล็ก (1 ส่วน) : ข้อความ (1.5 ส่วน) : ข้อมูลขวาสุด (2 ส่วน) */
-      grid-template-columns: 1fr 1.5fr 2fr;
-      gap: 48px;
-      align-items: start;
-    }
+.about-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 48px; margin-bottom: 120px;
+}
+.about-body { max-width: 560px; font-size: 20px; line-height: 1.55; color: var(--muted); }
+.about-name { color: var(--ink); font-weight: 400; margin-bottom: 24px; }
+.about-image { width: min(28vw, 380px); flex-shrink: 0; }
+.about-image img { display: block; width: 100%; height: auto; }   /* ไม่ crop */
 
-    .about-image {
-      width: 100%;
-      aspect-ratio: 3/4; /* สัดส่วนรูปแนวตั้ง */
-      overflow: hidden;
-      background: #e8e5df;
-    }
+/* Education / Experience */
+.cv-block { padding: 40px 0; border-top: 1px solid var(--line); }
+.cv-block:first-child { border-top: 0; padding-top: 0; }
+.cv-heading { font-size: 20px; font-weight: 500; margin-bottom: 28px; }
 
-    .about-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+.cv-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr;      /* ปี / ตำแหน่ง / ที่ทำงาน */
+  gap: 24px; padding: 8px 0;
+  font-size: 18px; font-weight: 400; line-height: 1.4;
+}
+.cv-row span:first-child { color: var(--muted); }
+.cv-rows { padding-left: calc(100% / 5 * 1); }   /* เยื้องเข้ามาเหมือนในสเก็ตช์ */
 
-    .about-body {
-      font-size: 22px; /* ปรับขนาดฟอนต์ลงนิดหน่อยเพื่อไม่ให้เบียดกันเกินไป */
-      line-height: 1.6;
-      color: var(--muted);
-    }
-
-    .about-details { padding-top: 0; }
-
-    .detail-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start; /* จัดให้อยู่ชิดบนเผื่อข้อความหลายบรรทัด */
-      padding: 16px 0;
-      border-bottom: 1px solid var(--line);
-      gap: 24px;
-    }
-
-    .detail-label {
-      font-family: var(--mono);
-      font-size: 12px; /* ปรับขนาดให้พอดีกับพื้นที่ใหม่ */
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-      flex-shrink: 0; /* ป้องกันไม่ให้หัวข้อถูกบีบ */
-    }
-
-    .detail-value {
-      font-size: 16px; /* ปรับขนาดให้เป็นระเบียบเมื่อมีหลายบรรทัด */
-      color: var(--ink);
-      line-height: 1.4;
-    }
-
-    /* การแสดงผลบนจอมือถือและแท็บเล็ต */
-    @media (max-width: 1024px) {
-      .about-grid {
-        grid-template-columns: 1fr 1fr; /* กลับไปเป็น 2 คอลัมน์บนแท็บเล็ต */
-      }
-      .about-image { display: none; /* ซ่อนรูปบนจอเล็กเพื่อประหยัดพื้นที่ */ }
-    }
-    
-    @media (max-width: 768px) {
-      .about-grid { grid-template-columns: 1fr; }
-      .detail-row { flex-direction: column; gap: 8px; }
-      .detail-value { text-align: left !important; }
-    }
+@media (max-width: 900px) {
+  .about-top { flex-direction: column-reverse; margin-bottom: 72px; }
+  .about-image { width: min(60%, 280px); }
+  .about-body { font-size: 18px; }
+  .cv-rows { padding-left: 0; }
+  .cv-row { grid-template-columns: 90px 1fr; gap: 4px 16px; }
+  .cv-row span:nth-child(3) { grid-column: 2; color: var(--muted); }
+}
 
     /* PROJECTS */
-    /* --- MASONRY LAYOUT --- */
-    /* --- MASONRY + OVERLAY EFFECT --- */
-    .masonry-grid {
-      column-count: 3;
-      column-gap: 24px;
-      padding: 0;
-    }
+    /* ── SELECTED WORKS: horizontal scroll ── */
+#projects { padding: 0; }                       /* ล้าง padding ของ section เดิม */
+.hscroll { position: relative; }                /* ความสูงถูกตั้งจาก JS */
+.hscroll-sticky {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  overflow: hidden; padding-top: 80px;
+}
+.hscroll-sticky .section-header { padding: 0 48px; margin-bottom: 40px; }
 
-    .masonry-item {
-      display: block;
-      text-decoration: none;
-      break-inside: avoid;
-      margin-bottom: 24px; /* ปรับให้เท่ากับระยะห่างซ้ายขวา */
-      cursor: pointer;
-    }
+.hscroll-track {
+  display: flex; align-items: flex-start; gap: 6px;
+  padding: 0 48px; width: max-content;
+  will-change: transform;
+}
+.h-item { display: block; flex-shrink: 0; text-decoration: none; color: var(--ink); }
+.h-item img {
+  display: block; height: min(58vh, 620px); width: auto;   /* สูงเท่ากัน กว้างตามสัดส่วนจริง ไม่ crop */
+  background: #e8e5df;
+}
+.h-title { font-size: 17px; font-weight: 500; margin-top: 12px; line-height: 1.2; }
+.h-sub   { font-size: 16px; font-weight: 400; color: var(--muted); line-height: 1.3; }
 
-    .masonry-image {
-      position: relative; /* สำคัญมาก: เพื่อให้ข้อความเกาะติดอยู่กับรูปนี้ */
-      width: 100%;
-      overflow: hidden;
-      background: #e8e5df;
-    }
-
-    .masonry-image img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-
-    /* ซูมรูปภาพตอนเอาเมาส์ชี้ */
-    .masonry-item:hover .masonry-image img {
-      transform: scale(1.04);
-    }
-
-    /* เอฟเฟกต์กล่องข้อความไล่สีแบบเดิม */
-    .project-info {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      padding: 28px 32px;
-      background: linear-gradient(transparent, rgba(26,24,20,0.8));
-      transform: translateY(8px);
-      transition: transform 0.3s;
-    }
-
-    /* ขยับข้อความขึ้นตอนเอาเมาส์ชี้ */
-    .masonry-item:hover .project-info { 
-      transform: translateY(0); 
-    }
-
-    /* ฟอนต์เดิมแบบที่คุณตั้งไว้ */
-    .project-name {
-      font-family: var(--mono);
-      font-size: 25px;
-      font-weight: 300;
-      letter-spacing: -0.01em;
-      margin-bottom: 4px;
-      color: #f5f3ef;
-    }
-
-    .project-year {
-      font-family: var(--serif);
-      font-size: 13px;
-      opacity: 0.8;
-      line-height: 1.4;
-      color: #f5f3ef;
-    }
-
-    /* การแสดงผลบนจอมือถือและแท็บเล็ต */
-    @media (max-width: 1024px) {
-      .masonry-grid { column-count: 2; }
-    }
-    @media (max-width: 768px) {
-      .masonry-grid { column-count: 1; }
-    }
+/* มือถือ: ใช้ปัดซ้ายขวาธรรมดา */
+@media (max-width: 768px) {
+  .hscroll { height: auto !important; }
+  .hscroll-sticky { position: static; height: auto; padding: 80px 0; }
+  .hscroll-sticky .section-header { padding: 0 24px; }
+  .hscroll-viewport { overflow-x: auto; }
+  .hscroll-track { padding: 0 24px; transform: none !important; }
+  .h-item img { height: 50vh; }
+}
 
     /* CONTACT */
     .contact { background: var(--accent); color: var(--bg); }
@@ -513,98 +435,90 @@
     <h2 class="section-title">About</h2>
     <div class="section-line"></div>
   </div>
-  
-  <div class="about-grid reveal">
-    
+
+  <!-- บน: ข้อความซ้าย / รูปขวา -->
+  <div class="about-top reveal">
+    <div class="about-body">
+      <p class="about-name">Thitipan Vimonpan (Third)</p>
+      <p>I am an artist based in Thailand, dedicated to the intricate art of crafting ideas into experiences. I work across a diverse range of disciplines, including graphic design, video art, and immersive world-building. passion in creating audio-visual live performances.</p>
+    </div>
     <div class="about-image">
       <img src="images/profile.webp" alt="Thitipan Vimonpan">
     </div>
+  </div>
 
-    <div class="about-body">
-      <p style="margin-bottom: 24px; font-weight: 400; color: var(--ink);">Thitipan Vimonpan (Third)</p>
-      <p>I am an artist based in Thailand, dedicated to the intricate art of crafting ideas into experiences. I work across a diverse range of disciplines, including graphic design, video art, and immersive world-building. passion in creating audio-visual live performances.</p>
+  <!-- ล่าง: Education / Experience (สร้างจาก JS) -->
+  <div class="cv reveal">
+    <div class="cv-block">
+      <h3 class="cv-heading">Education</h3>
+      <div class="cv-rows" id="eduRows"></div>
     </div>
-
-    <div class="about-details">
-      <div class="detail-row">
-        <span class="detail-label">Education</span>
-        <span class="detail-value" style="text-align: right;">2026 B.F.A., Media Art and Design,<br>Chiang Mai University, Thailand</span>
-      </div>
-      <div class="detail-row">
-        <span class="detail-label">Experience</span>
-        <span class="detail-value" style="text-align: right;">2025 Internship at<br>Studio Marketing Materials</span>
-      </div>
-      <div class="detail-row">
-        <span class="detail-label">Tools</span>
-        <span class="detail-value" style="text-align: right;">Adobe Illustrator, Premiere Pro, Photoshop,<br>Unreal Engine, ComfyUI, VCV Rack, Roblox Studio</span>
-      </div>
+    <div class="cv-block">
+      <h3 class="cv-heading">Experience</h3>
+      <div class="cv-rows" id="expRows"></div>
     </div>
-
   </div>
 </section>
 
   <!-- PROJECTS -->
  <section id="projects">
-  <div class="section-header reveal">
-    <span class="section-num">02</span>
-    <h2 class="section-title">Selected Work</h2>
-    <div class="section-line"></div>
-  </div>
-  
-  <div class="masonry-grid reveal">
-    
-    <a class="masonry-item">
-      <div class="masonry-image">
-        <img src="images/ROFP3.webp" alt="Reconstruct of Future Past"> 
-        <div class="project-info">
-          <h3 class="project-name">Reconstruct of Future Past</h3>
-          <p class="project-year">โครงการลวง, CMU ART CENTER, Chiang Mai University</p>
+  <div class="hscroll" id="hscroll">
+    <div class="hscroll-sticky">
+
+      <div class="section-header reveal">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Selected Works</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="hscroll-viewport">
+        <div class="hscroll-track" id="hscrollTrack">
+
+          <!-- ▼ เพิ่มงานใหม่: copy block นี้ไปวางตามลำดับที่ต้องการ -->
+          <a class="h-item">
+            <img src="images/No.Five1.webp" alt="Number Five Hashery">
+            <p class="h-title">Number Five Hashery</p>
+            <p class="h-sub">Branding Design</p>
+          </a>
+          
+          <a class="h-item">
+            <img src="images/ROFP3.webp" alt="Reconstruct of Future Past">
+            <p class="h-title">Reconstruct of Future Past</p>
+            <p class="h-sub">Multiple Screening</p>
+          </a>
+
+          <a class="h-item">
+            <img src="images/btr1.webp" alt="Beyond The Relation">
+            <p class="h-title">Beyond The Relation</p>
+            <p class="h-sub">Video Art</p>
+          </a>
+
+          <a class="h-item">
+            <img src="images/Japan1.webp" alt="STACK TOKYO Performance">
+            <p class="h-title">STACK TOKYO Performance</p>
+            <p class="h-sub">Audio/Visual live Performance</p>
+          </a>
+
+          <a class="h-item">
+            <img src="images/Impure1.webp" alt="The Impure Air">
+            <p class="h-title">The Impure Air</p>
+            <p class="h-sub">Mixed Media</p>
+          </a>
+
+          <a class="h-item">
+            <img src="design/Degree1.webp" alt="โครงการลวง">
+            <p class="h-title">MADs Degree show</p>
+            <p class="h-sub">CI and online Post</p>
+          </a>
+          <!-- ▲ -->
+
         </div>
       </div>
-    </a>
 
-    <a class="masonry-item">
-      <div class="masonry-image">
-        <img src="images/btr1.webp" alt="Beyond The Relation">
-        <div class="project-info">
-          <h3 class="project-name">Beyond The Relation</h3>
-          <p class="project-year">A to F Exhibition, Media Arts and Design, Chiang Mai</p>
-        </div>
-      </div>
-    </a>
-
-    <a class="masonry-item">
-      <div class="masonry-image">
-        <img src="images/Japan1.webp" alt="STACK TOKYO Performance">
-        <div class="project-info">
-          <h3 class="project-name">STACK TOKYO Performance</h3>
-          <p class="project-year">Tokyo, Japan</p>
-        </div>
-      </div>
-    </a>
-
-    <a class="masonry-item">
-      <div class="masonry-image">
-        <img src="images/Impure1.webp" alt="The Impure Air">
-        <div class="project-info">
-          <h3 class="project-name">The Impure Air</h3>
-          <p class="project-year">EZ: A Part Exhibition, Chiang Mai, Thailand</p>
-        </div>
-      </div>
-    </a>
-
-    <a class="masonry-item">
-      <div class="masonry-image">
-        <img src="design/Degree1.webp" alt="Mads Degree show 2026">
-        <div class="project-info">
-          <h3 class="project-name">โครงการลวง</h3>
-          <p class="project-year">CMU ART CENTER, Chiang Mai University</p>
-        </div>
-      </div>
-    </a>
-
+    </div>
   </div>
 </section>
+
 
   <!-- CONTACT -->
   <section class="contact" id="contact">
@@ -693,6 +607,65 @@
       });
     }, { threshold: 0.12 });
     reveals.forEach(el => io.observe(el));
+
+    // ── Horizontal scroll (Selected Works) ──
+const hs      = document.getElementById('hscroll');
+const hsTrack = document.getElementById('hscrollTrack');
+const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
+let hsDist = 0, hsCur = 0, hsTarget = 0;
+
+function hsMeasure() {
+  if (isMobile()) { hs.style.height = ''; hsTrack.style.transform = ''; return; }
+  hsDist = Math.max(0, hsTrack.scrollWidth - window.innerWidth);
+  hs.style.height = (hsDist + window.innerHeight) + 'px';   // ความสูงช่วง scroll = ระยะที่ต้องเลื่อน
+}
+function hsUpdateTarget() {
+  if (isMobile()) return;
+  const scrolled = -hs.getBoundingClientRect().top;
+  hsTarget = Math.min(Math.max(scrolled, 0), hsDist);
+}
+(function hsLoop() {
+  if (!isMobile()) {
+    hsCur += (hsTarget - hsCur) * 0.1;                      // ค่อย ๆ ไหลตาม ให้นุ่ม
+    hsTrack.style.transform = `translate3d(${-hsCur}px,0,0)`;
+  }
+  requestAnimationFrame(hsLoop);
+})();
+
+hsTrack.querySelectorAll('img').forEach(img => img.addEventListener('load', () => { hsMeasure(); hsUpdateTarget(); }));
+window.addEventListener('scroll', hsUpdateTarget, { passive: true });
+window.addEventListener('resize', () => { hsMeasure(); hsUpdateTarget(); });
+window.addEventListener('load',   () => { hsMeasure(); hsUpdateTarget(); });
+hsMeasure(); hsUpdateTarget();
+
+    // ════════════════════════════════════════
+// ABOUT DATA — เพิ่มบรรทัดใหม่ไว้ "บนสุด" (ใหม่สุดอยู่บน)
+// [ ช่วงเวลา,  ตำแหน่ง/วุฒิ,  สถานที่ ]
+// ════════════════════════════════════════
+const education = [
+  ['2026', 'B.F.A. Media Art and Design', 'Chiang Mai University, Thailand'],
+];
+
+const experience = [
+  ['Present', 'Digital Designer / Web Producer', 'VOLANTT'],
+  ['2025',    'Internship Graphic Designer',     'Studio Marketing Materials'],
+];
+
+function renderRows(id, rows) {
+  const box = document.getElementById(id);
+  rows.forEach(r => {
+    const row = document.createElement('div');
+    row.className = 'cv-row';
+    r.forEach(text => {
+      const s = document.createElement('span');
+      s.textContent = text;
+      row.appendChild(s);
+    });
+    box.appendChild(row);
+  });
+}
+renderRows('eduRows', education);
+renderRows('expRows', experience);
      </script>
 </body>
 </html>
