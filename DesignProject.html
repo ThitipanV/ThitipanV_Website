@@ -108,6 +108,7 @@
     }
     .detail-text { max-width: 60%; line-height: 1.35; }
     .detail-link { color: var(--muted); white-space: nowrap; }
+    .detail.no-panel .detail-link { opacity: 0; }
 
     /* ── CONTACT / FOOTER ── */
     .contact { background: var(--accent); color: var(--bg); padding: 120px 48px; }
@@ -297,84 +298,89 @@
         images: ['design/Degree1.webp','design/Degree2.webp','design/Degree3.webp','design/Degree4.webp'],
       },
       {
-        title: 'MADs Festival 2024',
+        title: 'MADs Festival 2025',
         type:  'Poster, Exhibition Guide, Logo, elements and Signage Design',
-        year:  '2024',
+        year:  '2025',
         cover: 'design/viyog1.webp',
         desc:  '',
         images: ['design/viyog1.webp','design/viyog2.webp','design/viyog3.webp'],
       },
       {
-        title: 'Map Herbal Cafe',
-        type:  'Branding Design',
-        year:  '',
-        cover: 'design/map1.webp',
+        title: 'Thailand Super Eco',
+        type:  'Livery Design Honda Brio',
+        year:  '2024',
+        cover: 'design/livery1.webp',
         desc:  '',
-        images: ['design/map1.webp','design/map2.webp','design/map3.webp','design/map4.webp','design/map5.webp','design/map6.webp','design/map7.webp','design/map8.webp','design/map9.webp'],
+        images: ['design/livery2.webp','design/livery1.webp','design/livery3.webp'],
+      },
+       {
+        title: 'Ruam Mitr Grill',
+        type:  'Food Campaign Poster Design',
+        year:  '2024',
+        cover: 'design/poster3.webp',
+        desc:  '',
+        images: ['design/poster3.webp'],
+        showExtra: false,
+      },
+      {
+        title: 'Valentine at Noi Bar',
+        type:  'Food Campaign Poster Design',
+        year:  '2024',
+        cover: 'design/poster4.webp',
+        desc:  '',
+        images: ['design/poster4.webp'],
+        showExtra: false,
       },
       {
         title: 'Peruvian',
         type:  'Zine Design',
-        year:  '',
+        year:  '2023',
         cover: 'design/zine1.webp',
         desc:  '',
         images: ['design/zine1.webp','design/zine2.webp','design/zine3.webp','design/zine4.webp','design/zine5.webp'],
-      },
-      {
-        title: 'Thailand Super Eco',
-        type:  'Livery Design Honda Brio',
-        year:  '',
-        cover: 'design/livery1.webp',
-        desc:  '',
-        images: ['design/livery2.webp','design/livery1.webp','design/livery3.webp'],
       },
       {
         title: 'Prehistoric Set',
         type:  'Illustration Sticker Design',
         year:  '',
         cover: 'design/sticker1.webp',
-        desc:  '',
+        desc:  '2023',
         images: ['design/sticker1.webp','design/sticker2.webp','design/sticker3.webp','design/sticker4.webp','design/sticker5.webp'],
+      },
+      {
+        title: 'Map Herbal Cafe',
+        type:  'Branding Design',
+        year:  '2023',
+        cover: 'design/map1.webp',
+        desc:  '',
+        images: ['design/map1.webp','design/map2.webp','design/map3.webp','design/map4.webp','design/map5.webp','design/map6.webp','design/map7.webp','design/map8.webp','design/map9.webp'],
       },
       {
         title: 'Godzilla',
         type:  'Movie Poster Design',
         year:  '',
         cover: 'design/poster5.webp',
-        desc:  '',
+        desc:  '2023',
         images: ['design/poster5.webp'],
+        showExtra: false,
       },
       {
         title: 'World Tour Poster',
         type:  'Collage Poster Design',
         year:  '',
         cover: 'design/poster1.webp',
-        desc:  '',
+        desc:  '2023',
         images: ['design/poster1.webp'],
-      },
-      {
-        title: 'Valentine at Noi Bar',
-        type:  'Food Campaign Poster Design',
-        year:  '',
-        cover: 'design/poster4.webp',
-        desc:  '',
-        images: ['design/poster4.webp'],
-      },
-      {
-        title: 'Ruam Mitr Grill',
-        type:  'Food Campaign Poster Design',
-        year:  '',
-        cover: 'design/poster3.webp',
-        desc:  '',
-        images: ['design/poster3.webp'],
+        showExtra: false,
       },
       {
         title: 'Future',
         type:  'Digital Collage Poster Design',
-        year:  '',
+        year:  '2022',
         cover: 'design/poster2.webp',
         desc:  '',
         images: ['design/poster2.webp'],
+        showExtra: false,
       },
     ];
 
@@ -407,6 +413,7 @@
     document.getElementById('pageCount').textContent =
       String(projects.length).padStart(2, '0') + ' works';
 
+    const hasPanel = p => p.showExtra !== false && p.images && p.images.length > 0;
     projects.forEach((p, i) => {
       const li = document.createElement('li');
       li.className = 'project-item';
@@ -416,8 +423,10 @@
       li.querySelector('.project-meta').textContent = [p.type, p.year].filter(Boolean).join(' / ');
       li.addEventListener('mouseenter', () => setActive(i));
       li.addEventListener('focus',      () => setActive(i));
-      li.addEventListener('click',      () => openPanel(p));
+      if (hasPanel(p)) {
+      li.addEventListener('click',   () => openPanel(p));
       li.addEventListener('keydown', e => { if (e.key === 'Enter') openPanel(p); });
+      }
       listEl.appendChild(li);
 
       const img = document.createElement('img');
@@ -434,6 +443,7 @@
       preImgs.forEach((el, k) => el.classList.toggle('active', k === i));
       const p = projects[i];
       detailTxt.textContent = [p.type, p.year].filter(Boolean).join(' / ');
+      detailEl.classList.toggle('no-panel', !hasPanel(p));
       // เลื่อนคอลัมน์ขวาให้ตรงกับบรรทัดที่ hover
       const el = items[i];
       const parentTop = listEl.getBoundingClientRect().top;
