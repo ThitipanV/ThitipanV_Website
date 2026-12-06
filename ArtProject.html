@@ -15,6 +15,7 @@
       --muted: #8a8680;
       --accent: #3963FE;
       --line: rgba(26,24,20,0.12);
+      --dim: #cfcdc9;
       --serif: 'IBM Plex Sans', 'IBM Plex Sans Thai', sans-serif;
       --mono: 'Datatype', monospace;
     }
@@ -23,119 +24,48 @@
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--serif);
-      font-weight: 300;
-      overflow-x: hidden;
-      cursor: none;
-      /* always reserve scrollbar space → no layout jump when panel opens */
-      scrollbar-gutter: stable;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--serif); font-weight: 300;
+      overflow-x: hidden; cursor: none;
     }
-    body.panel-open {
-      overflow-y: hidden;
-      /* fallback for browsers that don't support scrollbar-gutter */
-      padding-right: var(--sb-width, 0px);
-    }
+    button, input, textarea, select { font-family: inherit; }
 
     /* Custom cursor */
     .cursor {
-      width: 15px; height: 15px;
-      background: var(--bg);
-      border-radius: 50%;
-      position: fixed;
-      top: 0; left: 0;
-      pointer-events: none;
-      z-index: 9999;
-      mix-blend-mode: difference;
-      transition: ;
+      width: 15px; height: 15px; background: var(--bg); border-radius: 50%;
+      position: fixed; top: 0; left: 0; pointer-events: none;
+      z-index: 9999; mix-blend-mode: difference;
     }
     .cursor-ring {
-      width: 35px; height: 35px;
-      border: 2px solid var(--ink);
-      border-radius: 50%;
-      position: fixed;
-      top: 0; left: 0;
-      pointer-events: none;
-      z-index: 9998;
-      mix-blend-mode: difference;
-      transition: transform 0.2s ease, width 0.2s, height 0.3s, opacity 0.3s;
+      width: 35px; height: 35px; border: 2px solid var(--ink); border-radius: 50%;
+      position: fixed; top: 0; left: 0; pointer-events: none;
+      z-index: 9998; mix-blend-mode: difference;
+      transition: width 0.2s, height 0.3s, opacity 0.3s;
       transform: translate(-12px, -12px);
     }
 
-    /* NAV */
+    /* ── NAV ── */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 28px 48px;
-      mix-blend-mode: multiply;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 48px; mix-blend-mode: multiply;
     }
-
-    .nav-logo {
-      font-family: var(--mono);
-      font-size: 17px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 36px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-family: var(--mono);
-      font-size: 17px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
+    .nav-logo { font-family: var(--mono); font-size: 17px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { font-family: var(--mono); font-size: 17px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 0.2s; }
     .nav-links a:hover { color: var(--ink); }
-    
+    .nav-toggle { display: none; }
+
     /* ── PAGE HEADER ── */
     .page-header {
-      font-family: var(--mono);
-      padding: 160px 48px 80px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 40px;
+      padding: 160px 48px 80px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 40px;
     }
-    .page-header-left {}
-    .page-eyebrow {
-      font-family: var(--mono); font-size: 13px;
-      letter-spacing: 0.3em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 16px;
-      opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
-    }
-    .page-title {
-      font-size: clamp(48px, 7vw, 88px);
-      font-weight: 300; line-height: 1.0;
-      letter-spacing: -0.02em;
-      opacity: 0; animation: fadeUp 0.8s 0.35s forwards;
-    }
-    .page-title em { font-style: italic; color: var(--muted); }
-    .page-count {
-      font-family: var(--mono); font-size: 11px;
-      letter-spacing: 0.2em; color: var(--muted);
-      opacity: 0; animation: fadeIn 0.8s 0.7s forwards;
-      align-self: flex-end;
-      padding-bottom: 8px;
-    }
+    .page-eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; opacity: 0; animation: fadeUp 0.7s 0.2s forwards; }
+    .page-title { font-family: var(--mono); font-size: clamp(48px, 7vw, 88px); font-weight: 300; line-height: 1.0; letter-spacing: -0.02em; opacity: 0; animation: fadeUp 0.8s 0.35s forwards; }
+    .page-count { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--muted); opacity: 0; animation: fadeIn 0.8s 0.7s forwards; align-self: flex-end; padding-bottom: 8px; }
 
-   
-
-   /* ══ PROJECT LIST (hover → preview ซ้าย / รายละเอียด ขวา) ══ */
+    /* ══ PROJECT LIST (hover → preview ซ้าย / รายละเอียด ขวา) ══ */
     .project-section { padding: 72px 48px 140px; }
     .project-layout {
       position: relative;
@@ -143,23 +73,18 @@
       align-items: start;
     }
 
-    /* ซ้าย: preview (ไม่ crop, รองรับรูปแนวตั้ง/แนวนอน) */
-.preview-col { position: sticky; top: 120px; min-width: 0; }
-.preview-box {
-  position: relative;
-  width: 100%;                                
-  height: min(70vh, 640px);                  
-}
-.preview-box img {
-  position: absolute; top: 0; left: 0;
-  width: auto; height: auto;
-  max-width: min(100%, 460px);                
-  max-height: 100%;                           
-  object-fit: contain;                        
-  opacity: 0; transition: opacity 0.25s ease;
-}
-.preview-box img.active { opacity: 1; }
-    
+    /* ซ้าย: preview (ไม่ crop) */
+    .preview-col { position: sticky; top: 120px; min-width: 0; }
+    .preview-box { position: relative; width: 100%; height: min(70vh, 640px); }
+    .preview-box img {
+      position: absolute; top: 0; left: 0;
+      width: auto; height: auto;
+      max-width: min(100%, 460px); max-height: 100%;
+      object-fit: contain;
+      opacity: 0; transition: opacity 0.25s ease;
+    }
+    .preview-box img.active { opacity: 1; }
+
     /* กลาง: รายชื่องาน */
     .project-list { list-style: none; }
     .project-item {
@@ -173,21 +98,22 @@
     .project-item span { display: inline-block; padding: 0.02em 0; }
     .project-meta { display: none; }
 
-    /* ขวา: รายละเอียดสั้น ๆ (เลื่อนตามรายการที่ hover) */
+    /* ขวา: รายละเอียดสั้น ๆ */
     .detail-col { position: relative; align-self: stretch; }
     .detail {
       position: absolute; top: 0; left: 0; right: 0;
       display: flex; justify-content: space-between; align-items: center; gap: 24px;
-      transform: translateY(0); transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
       font-size: 17px; font-weight: 400;
     }
     .detail-text { max-width: 60%; line-height: 1.35; }
-    .detail-link { color: var(--muted); white-space: nowrap; }
+    .detail-link { color: var(--muted); white-space: nowrap; transition: opacity 0.2s; }
+    .detail.no-panel .detail-link { opacity: 0; }
 
     /* ── CONTACT / FOOTER ── */
     .contact { background: var(--accent); color: var(--bg); padding: 120px 48px; }
     .contact .section-header { display: flex; align-items: baseline; gap: 24px; margin-bottom: 80px; }
-    .contact .section-title { font-size: clamp(36px,5vw,60px); font-weight: 300; letter-spacing: -0.02em; }
+    .contact .section-title { font-family: var(--mono); font-size: clamp(36px,5vw,60px); font-weight: 300; letter-spacing: -0.02em; }
     .contact .section-line { flex:1; height:1px; background: rgba(245,243,239,0.15); margin-bottom: 4px; }
     .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
     .contact-links { display: flex; flex-direction: column; }
@@ -205,10 +131,9 @@
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
     .reveal.visible { opacity:1; transform: none; }
 
-    /* ── Mobile / touch: ไม่มี hover → ซ่อน preview, แสดงประเภทงานใต้ชื่อ ── */
+    /* ── Mobile ── */
     @media (max-width: 900px) {
-      nav { padding: 20px 24px; }
-      .page-header { padding: 120px 24px 60px; flex-direction: column; align-items: flex-start; }
+      .page-header { padding: 110px 24px 60px; flex-direction: column; align-items: flex-start; }
       .project-section { padding: 40px 24px 80px; }
       .project-layout { display: block; }
       .preview-col, .detail-col { display: none; }
@@ -219,7 +144,23 @@
       footer { flex-direction: column; gap: 8px; text-align: center; }
     }
 
-    /* ══ SIDE PANEL (เหมือนเดิม) ══ */
+    /* ── NAV: เมนูกดลงมา (มือถือ) ── */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; background: #fff; mix-blend-mode: normal; border-bottom: 1px solid var(--line); }
+      .nav-logo { font-size: 13px; letter-spacing: 0.12em; }
+      .nav-toggle { display: block; position: relative; width: 32px; height: 32px; background: none; border: 0; cursor: pointer; }
+      .nav-toggle span { position: absolute; left: 6px; right: 6px; height: 1.5px; background: var(--ink); transition: transform 0.3s ease, top 0.3s ease; }
+      .nav-toggle span:nth-child(1) { top: 12px; }
+      .nav-toggle span:nth-child(2) { top: 19px; }
+      nav.open .nav-toggle span:nth-child(1) { top: 15px; transform: rotate(45deg); }
+      nav.open .nav-toggle span:nth-child(2) { top: 15px; transform: rotate(-45deg); }
+      .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: #fff; border-bottom: 1px solid var(--line); max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1); }
+      nav.open .nav-links { max-height: 320px; }
+      .nav-links li { border-top: 1px solid var(--line); }
+      .nav-links a { display: block; padding: 16px 20px; font-size: 13px; letter-spacing: 0.14em; color: var(--ink); }
+    }
+
+    /* ══ SIDE PANEL ══ */
     .panel-backdrop { position: fixed; inset: 0; background: rgba(26,24,20,0.45); z-index: 200; opacity: 0; pointer-events: none; will-change: opacity; transition: opacity 0.35s ease; }
     .panel-backdrop.open { opacity: 1; pointer-events: all; }
     .side-panel {
@@ -236,13 +177,23 @@
     .panel-body { flex: 1; overflow-y: auto; padding: 36px 48px 56px; min-height: 0; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
     .panel-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
     .panel-title { font-family: var(--mono); font-size: clamp(26px, 2.5vw, 30px); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 6px; }
-    .panel-year { font-family: var(--serif); font-size: 15px; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 22px; }
+    .panel-year { font-size: 15px; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 22px; }
     .panel-divider { height: 1px; background: var(--line); margin-bottom: 22px; }
-    .panel-desc { font-family: var(--serif); font-size: 16px; line-height: 1.85; color: var(--ink); margin-bottom: 36px; }
+    .panel-desc { font-size: 16px; line-height: 1.85; color: var(--ink); margin-bottom: 36px; }
     .panel-extra-imgs { display: flex; flex-direction: column; gap: 20px; margin-bottom: 8px; }
     .panel-extra-img { width: 100%; overflow: hidden; }
     .panel-extra-img img { width: 100%; height: auto; display: block; }
+    .panel-extra-img video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; display: block; }
+    .panel-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 16px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px; margin-top: 28px; transition: color 0.2s, border-color 0.2s;
+    }
+    .panel-link:hover { color: var(--accent); border-color: var(--accent); }
     body.panel-open { overflow-y: hidden; padding-right: var(--sb-width, 0px); }
+
+    @media (max-width: 768px) { .panel-body { padding: 56px 20px 40px; } }
   </style>
 </head>
 <body>
@@ -253,12 +204,15 @@
   <!-- NAV -->
   <nav>
     <a href="/ThitipanV_Website/" class="nav-logo">Thitipan Vimonpan</a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="/ThitipanV_Website/#about">About</a></li>
-      <li><a href="ArtProject">Art Project</a></li>
-      <li><a href="DesignProject" style="color: var(--ink);">Design Project</a></li>
+      <li><a href="ArtProject" style="color: var(--ink);">Art Project</a></li>
+      <li><a href="DesignProject">Design Project</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span>
+    </button>
   </nav>
 
   <!-- PAGE HEADER -->
@@ -284,12 +238,10 @@
     </div>
   </section>
 
-  <!-- PANEL BACKDROP -->
+  <!-- PANEL -->
   <div class="panel-backdrop" id="panelBackdrop"></div>
-
-  <!-- SIDE PANEL -->
-  <aside class="side-panel" id="sidePanel" role="dialog" aria-modal="true">
-    <button class="panel-close" id="panelClose" aria-label="Close">✕</button>
+  <aside class="side-panel" id="sidePanel" role="dialog" aria-modal="true" aria-label="Project detail">
+    <button class="panel-close" id="panelClose" aria-label="Close panel">✕</button>
     <div class="panel-body">
       <p class="panel-tag"  id="panelTag"></p>
       <h2 class="panel-title" id="panelTitle"></h2>
@@ -297,6 +249,7 @@
       <div class="panel-divider"></div>
       <p class="panel-desc"  id="panelDesc"></p>
       <div class="panel-extra-imgs" id="panelExtra"></div>
+      <a href="#" class="panel-link" id="panelLink" style="display:none;"></a>
     </div>
   </aside>
 
@@ -333,17 +286,20 @@
   <script>
     /* ════════════════════════════════════════════════════
        PROJECT DATA — แก้ที่นี่ที่เดียว
-       ────────────────────────────────────────────────────
-       เพิ่มงานใหม่ = copy object ด้านล่าง วาง "บนสุด" ของ projects[]
-       (ลำดับใน array = ลำดับในลิสต์ / count ด้านบนนับให้อัตโนมัติ)
+       เพิ่มงานใหม่ = copy object ไปวาง "บนสุด" ของ projects[]
 
        {
          title:  'ชื่องาน',
-         type:   'ประเภทงาน',            // แสดงที่คอลัมน์ขวา + ใต้ชื่อใน panel
-         year:   '2026',                  // ใส่ '' ได้
-         cover:  'design/xxx1.webp',     // รูป preview ด้านซ้าย (ไม่ใส่ = ใช้ images[0])
-         desc:   '',                      // คำอธิบายใน panel (ใส่ HTML ได้, เว้นว่างได้)
-         images: ['design/xxx1.webp', 'design/xxx2.webp'],  // รูปใน panel เรียงลงมา
+         type:   'ประเภทงาน',                 // แสดงที่คอลัมน์ขวา + ใต้ชื่อใน panel
+         year:   '2026',
+         cover:  'images/xxx1.webp',          // รูป preview ด้านซ้าย
+         desc:   '',                           // ใส่ HTML ได้ เช่น <br><br>
+         images: [                             // ไม่ใส่ / [] = กดแล้วไม่เปิด panel
+           'images/xxx1.webp',                 // รูป = ใส่ path ตรง ๆ
+           { type: 'video', src: 'videos/a.mp4' },   // วิดีโอ
+         ],
+         youtubeLink: 'https://...',           // (ไม่บังคับ) ปุ่มลิงก์ท้าย panel (หรือใช้ link)
+         showExtra: false,                      // (ไม่บังคับ) false = กดไม่เปิด panel
        },
     ════════════════════════════════════════════════════ */
     const projects = [
@@ -352,15 +308,15 @@
         type:  'Multiple Screening',
         year:  '2026',
         cover: 'images/ROFP3.webp',
-        desc:  '&emsp;&emsp;In a future Anthropocene era where human activities have irrevocably impacted the global ecosystem, much of life has gone extinct, leaving only small, scattered groups of humans. Ancient lifeforms are resurrected through de-extinction, returning to a new world in forms different from what was once imagined, with the goal of restoring the collapsed biosphere.<br><br>&emsp;&emsp;However, this intervention only compounds the problem, giving rise to a synthetic nature—a new ecological state that humanity can no longer control. The role of the creator is thus shifted to that of an observer, witnessing the very changes they have caused.<br><br>&emsp;&emsp;This work explores the ethics of de-extinction and questions human agency in intervening in natural processes that have already concluded, leading to a world where the line between the natural and the artificial has been irrevocably blurred.',
-        images: ['images/ROFP1.webp','images/ROFP2.webp','images/ROFP3.webp','images/ROFP4.webp','images/ROFP5.webp',],
+        desc:  `&emsp;&emsp;In a future Anthropocene era where human activities have irrevocably impacted the global ecosystem, much of life has gone extinct, leaving only small, scattered groups of humans. Ancient lifeforms are resurrected through de-extinction, returning to a new world in forms different from what was once imagined, with the goal of restoring the collapsed biosphere.<br><br>&emsp;&emsp;However, this intervention only compounds the problem, giving rise to a synthetic nature—a new ecological state that humanity can no longer control. The role of the creator is thus shifted to that of an observer, witnessing the very changes they have caused.<br><br>&emsp;&emsp;This work explores the ethics of de-extinction and questions human agency in intervening in natural processes that have already concluded, leading to a world where the line between the natural and the artificial has been irrevocably blurred.`,
+        images: ['images/ROFP1.webp','images/ROFP2.webp','images/ROFP3.webp','images/ROFP4.webp','images/ROFP5.webp'],
       },
       {
         title: 'The Impure Air',
         type:  'Mixed Media',
         year:  '2026',
         cover: 'images/Impure1.webp',
-        desc:  '&emsp;&emsp;An exploration of the PM2.5 crisis in Chiang Mai province, characterized by consistently hazardous pollution levels. The work addresses how this environmental threat impacts the livelihood of locals and causes annual chronic health issues. Furthermore, it serves as a critique of the government's systemic failure in crisis management and its inability to implement sustainable solutions.',
+        desc:  "&emsp;&emsp;An exploration of the PM2.5 crisis in Chiang Mai province, characterized by consistently hazardous pollution levels. The work addresses how this environmental threat impacts the livelihood of locals and causes annual chronic health issues. Furthermore, it serves as a critique of the government's systemic failure in crisis management and its inability to implement sustainable solutions.",
         images: ['images/Impure1.webp','images/Impure2.webp','images/Impure3.webp','images/Impure4.webp'],
       },
       {
@@ -377,8 +333,8 @@
         year:  '2024',
         cover: 'images/btr1.webp',
         desc:  '',
-        youtubeLink: 'https://www.youtube.com/watch?v=J3pbbdLWooI',
         images: ['images/btr1.webp','images/btr2.webp'],
+        youtubeLink: 'https://www.youtube.com/watch?v=J3pbbdLWooI',
       },
       {
         title: 'Sucktoria Robonova',
@@ -387,7 +343,7 @@
         cover: 'images/Sucktoria.webp',
         desc:  '',
         images: ['images/Sucktoria.webp'],
-        showExtra: false 
+        showExtra: false,      // false = กดไม่เปิด panel
       },
     ];
 
@@ -405,8 +361,8 @@
       ring.style.transform = `translate(${rx}px, ${ry}px)`;
       requestAnimationFrame(animateRing);
     })();
-    function bindCursorHover(scope = document) {
-      scope.querySelectorAll('a, button, .project-item').forEach(el => {
+    function bindCursorHover() {
+      document.querySelectorAll('a, button, .project-item').forEach(el => {
         el.addEventListener('mouseenter', () => { ring.style.width='48px'; ring.style.height='48px'; ring.style.opacity='0.5'; });
         el.addEventListener('mouseleave', () => { ring.style.width='32px'; ring.style.height='32px'; ring.style.opacity='1'; });
       });
@@ -420,6 +376,8 @@
     document.getElementById('pageCount').textContent =
       String(projects.length).padStart(2, '0') + ' works';
 
+    const hasPanel = p => p.showExtra !== false && p.images && p.images.length > 0;
+
     projects.forEach((p, i) => {
       const li = document.createElement('li');
       li.className = 'project-item';
@@ -429,12 +387,14 @@
       li.querySelector('.project-meta').textContent = [p.type, p.year].filter(Boolean).join(' / ');
       li.addEventListener('mouseenter', () => setActive(i));
       li.addEventListener('focus',      () => setActive(i));
-      li.addEventListener('click',      () => openPanel(p));
-      li.addEventListener('keydown', e => { if (e.key === 'Enter') openPanel(p); });
+      if (hasPanel(p)) {
+        li.addEventListener('click', () => openPanel(p));
+        li.addEventListener('keydown', e => { if (e.key === 'Enter') openPanel(p); });
+      }
       listEl.appendChild(li);
 
       const img = document.createElement('img');
-      img.src = p.cover || (p.images && p.images[0]) || '';
+      img.src = p.cover || '';
       img.alt = '';
       previewEl.appendChild(img);
     });
@@ -447,10 +407,9 @@
       preImgs.forEach((el, k) => el.classList.toggle('active', k === i));
       const p = projects[i];
       detailTxt.textContent = [p.type, p.year].filter(Boolean).join(' / ');
-      // เลื่อนคอลัมน์ขวาให้ตรงกับบรรทัดที่ hover
+      detailEl.classList.toggle('no-panel', !hasPanel(p));
       const el = items[i];
-      const parentTop = listEl.getBoundingClientRect().top;
-      const y = el.getBoundingClientRect().top - parentTop + el.offsetHeight / 2;
+      const y = el.getBoundingClientRect().top - listEl.getBoundingClientRect().top + el.offsetHeight / 2;
       detailEl.style.transform = `translateY(${y}px) translateY(-50%)`;
     }
     setActive(0);
@@ -460,7 +419,7 @@
     });
     bindCursorHover();
 
-    /* ── PANEL LOGIC (เหมือนเดิม) ── */
+    /* ── PANEL ── */
     const backdrop   = document.getElementById('panelBackdrop');
     const panel      = document.getElementById('sidePanel');
     const closeBtn   = document.getElementById('panelClose');
@@ -469,23 +428,42 @@
     const panelYear  = document.getElementById('panelYear');
     const panelDesc  = document.getElementById('panelDesc');
     const panelExtra = document.getElementById('panelExtra');
+    const panelLink  = document.getElementById('panelLink');
 
     function openPanel(d) {
-      if (!d) return;
       panelTag.textContent   = d.year  || '';
       panelTitle.textContent = d.title || '';
       panelYear.textContent  = d.type  || '';
       panelDesc.innerHTML    = d.desc  || '';
 
+      // ปุ่มลิงก์ท้าย panel
+      const url = d.youtubeLink || d.link;
+      if (url) {
+        panelLink.style.display = 'inline-flex';
+        panelLink.href = url;
+        panelLink.target = '_blank';
+        panelLink.rel = 'noopener';
+        panelLink.innerHTML = (d.linkText || (d.youtubeLink ? 'WATCH ON YOUTUBE' : 'VIEW FULL PROJECT')) + ' <span>→</span>';
+      } else {
+        panelLink.style.display = 'none';
+      }
+
+      // รูป / วิดีโอ
       panelExtra.innerHTML = '';
-      const imgs = d.images || [];
-      panelExtra.style.display = imgs.length ? 'flex' : 'none';
-      imgs.forEach(src => {
+      (d.images || []).forEach(m => {
+        const item = typeof m === 'string' ? { type: 'image', src: m } : m;
         const wrap = document.createElement('div');
         wrap.className = 'panel-extra-img';
-        const img = document.createElement('img');
-        img.src = src; img.alt = '';
-        wrap.appendChild(img);
+        if (item.type === 'video') {
+          const v = document.createElement('video');
+          v.controls = true; v.playsInline = true; v.preload = 'metadata';
+          v.src = item.src;
+          wrap.appendChild(v);
+        } else {
+          const img = document.createElement('img');
+          img.src = item.src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+          wrap.appendChild(img);
+        }
         panelExtra.appendChild(wrap);
       });
 
@@ -501,10 +479,22 @@
       panel.classList.remove('open');
       document.body.classList.remove('panel-open');
       document.documentElement.style.setProperty('--sb-width', '0px');
+      panelExtra.querySelectorAll('video').forEach(v => v.pause());
     }
     closeBtn.addEventListener('click', closePanel);
     backdrop.addEventListener('click', closePanel);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+    /* ── MOBILE MENU ── */
+    const navEl = document.querySelector('nav');
+    const navToggle = document.getElementById('navToggle');
+    function setMenu(open) {
+      navEl.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open);
+    }
+    navToggle.addEventListener('click', () => setMenu(!navEl.classList.contains('open')));
+    document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    window.addEventListener('resize', () => { if (window.innerWidth > 768) setMenu(false); });
 
     /* ── SCROLL REVEAL ── */
     const io = new IntersectionObserver(entries => {
@@ -514,7 +504,5 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
-</body>
-</html>
 </body>
 </html>
